@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twitch Emote &amp; Sub Badge Size Test Kit (112/56/28px Live Chat Preview) — EmoteDock</title>
+  <meta name="description" content="Interactive dark and light chat previewer, downloadable 112/56/28px emote and 72/36/18px subscriber badge transparent PNG test kit, and Twitch upload size limits.">
+  <link rel="canonical" href="https://emotedock.github.io/twitch-emote-size-test-kit/">
+  <style>
+    :root {
+      --bg: #fffaf3;
+      --card: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #e7e0d6;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 64px; }
+    header, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+    .badge-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.25; }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    p { margin: 0 0 14px; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: #fff;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .stage {
+      border-radius: 10px;
+      padding: 22px;
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .stage.twitch-dark { background: #18181b; color: #efeff1; }
+    .stage.twitch-light { background: #f7f7f8; color: #0e0e10; }
+    .stage.discord-dark { background: #313338; color: #dbdee1; }
+    .stage.checker {
+      background-color: #e5e7eb;
+      background-image: linear-gradient(45deg, #cbd5e1 25%, transparent 25%), linear-gradient(-45deg, #cbd5e1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #cbd5e1 75%), linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      color: #0f172a;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .slot-row { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin: 14px 0; }
+    .slot { text-align: center; font-size: 12px; font-family: var(--mono); }
+    .slot img { display: block; margin: 0 auto 6px; image-rendering: auto; }
+    .chat-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: rgba(127, 127, 127, 0.12);
+      margin-top: 12px;
+    }
+    .chat-user { font-weight: 700; color: #fb923c; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { background: #faf5ef; font-weight: 600; }
+    code { font-family: var(--mono); font-size: 13px; background: #f5f5f4; padding: 2px 6px; border-radius: 4px; }
+    footer { font-size: 13px; color: var(--muted); text-align: center; margin-top: 28px; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge-pill">CC0 1.0 Transparent PNG Test Kit</span>
+      <h1>Twitch Emote &amp; Sub Badge Size Test Kit (112/56/28px &amp; 72/36/18px)</h1>
+      <p>
+        Verify alpha-edge Matte quality, <code>28&times;28</code> chat legibility, and <code>25 KB</code> subscriber badge compression across Twitch Dark, Twitch Light, and Discord backgrounds.
+      </p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://emotedock.com/twitch-emote-resizer">Resize Your Own Emote (Free 112/56/28px ZIP)</a>
+        <a class="btn" href="https://emotedock.com/twitch-badge-resizer">Resize Sub Badges (72/36/18px &le;25KB)</a>
+        <a class="btn" href="https://emotedock.com/twitch-emote-size">Full Twitch Size &amp; GIF Spec Guide</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Live 1:1 Chat Background &amp; Alpha-Halo Inspector</h2>
+      <p>Toggle chat surfaces below to inspect how clean alpha edges render at real retina and 1x chat sizes:</p>
+      <div class="btn-row" id="bgControls">
+        <button type="button" class="btn active" data-bg="twitch-dark">Twitch Dark (#18181b)</button>
+        <button type="button" class="btn" data-bg="twitch-light">Twitch Light (#f7f7f8)</button>
+        <button type="button" class="btn" data-bg="discord-dark">Discord Dark (#313338)</button>
+        <button type="button" class="btn" data-bg="checker">Alpha Checkerboard</button>
+      </div>
+
+      <div class="stage twitch-dark" id="previewStage">
+        <div class="grid">
+          <div>
+            <strong>Custom Emote Slots (112 / 56 / 28px)</strong>
+            <div class="slot-row">
+              <div class="slot"><img src="./samples/emote-112x112.png" width="112" height="112" alt="112x112 Twitch emote sample">112&times;112</div>
+              <div class="slot"><img src="./samples/emote-56x56.png" width="56" height="56" alt="56x56 Twitch emote sample">56&times;56</div>
+              <div class="slot"><img src="./samples/emote-28x28.png" width="28" height="28" alt="28x28 Twitch emote sample">28&times;28</div>
+            </div>
+          </div>
+          <div>
+            <strong>Subscriber Badge Slots (72 / 36 / 18px)</strong>
+            <div class="slot-row">
+              <div class="slot"><img src="./samples/badge-72x72.png" width="72" height="72" alt="72x72 Twitch sub badge sample">72&times;72</div>
+              <div class="slot"><img src="./samples/badge-36x36.png" width="36" height="36" alt="36x36 Twitch sub badge sample">36&times;36</div>
+              <div class="slot"><img src="./samples/badge-18x18.png" width="18" height="18" alt="18x18 Twitch sub badge sample">18&times;18</div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-line">
+          <img src="./samples/badge-18x18.png" width="18" height="18" alt="18px chat badge">
+          <span class="chat-user"> CozyCorgiTV:</span>
+          <span>WE HIT AFFILIATE CHAT</span>
+          <img src="./samples/emote-28x28.png" width="28" height="28" alt="28px chat emote">
+          <img src="./samples/emote-28x28.png" width="28" height="28" alt="28px chat emote">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Twitch &amp; Discord Upload Limits Reference &amp; Sample Downloads</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Asset Type</th>
+            <th>Required Sizes (px)</th>
+            <th>Format &amp; Transparency</th>
+            <th>Max File Size</th>
+            <th>Sample PNG</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Twitch Static Emote (Manual)</strong></td>
+            <td><code>112&times;112</code>, <code>56&times;56</code>, <code>28&times;28</code> (1:1 square)</td>
+            <td>PNG with full alpha transparency</td>
+            <td><code>1 MB</code> per file</td>
+            <td>
+              <a href="./samples/emote-112x112.png" download>112px</a> &middot;
+              <a href="./samples/emote-56x56.png" download>56px</a> &middot;
+              <a href="./samples/emote-28x28.png" download>28px</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Twitch Animated Emote</strong></td>
+            <td><code>112&times;112</code>, <code>56&times;56</code>, <code>28&times;28</code> (max 60 frames)</td>
+            <td>Animated GIF (no rapid strobe &gt;3Hz)</td>
+            <td><code>1 MB</code> (manual) / <code>512 KB</code></td>
+            <td>See <a href="https://emotedock.com/twitch-emote-size">GIF Frame Spec</a></td>
+          </tr>
+          <tr>
+            <td><strong>Twitch Subscriber / Bit Badge</strong></td>
+            <td><code>72&times;72</code>, <code>36&times;36</code>, <code>18&times;18</code> (1:1 square)</td>
+            <td>PNG with alpha transparency</td>
+            <td><strong><code>25 KB</code></strong> per file</td>
+            <td>
+              <a href="./samples/badge-72x72.png" download>72px</a> &middot;
+              <a href="./samples/badge-36x36.png" download>36px</a> &middot;
+              <a href="./samples/badge-18x18.png" download>18px</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Discord Server Emoji</strong></td>
+            <td><code>128&times;128</code> recommended (renders ~32px/22px)</td>
+            <td>PNG or Animated GIF</td>
+            <td><code>256 KB</code></td>
+            <td>Batch export in <a href="https://emotedock.com/twitch-emote-resizer">Emote Resizer</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 14px;">
+        Want consistent 4-expression character emote sets or 6-tier evolving subscriber badges from one reference photo—with true alpha transparency that preserves dark eye pupils? Try <a href="https://emotedock.com/">EmoteDock</a>.
+      </p>
+    </section>
+
+    <footer>
+      CC0 1.0 Public Domain &middot; Maintained by <a href="https://emotedock.com/">EmoteDock</a> &middot; <a href="https://github.com/emotedock/twitch-emote-size-test-kit">GitHub Repository</a>
+    </footer>
+  </div>
+  <script>
+    document.getElementById('bgControls').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-bg]');
+      if (!btn) return;
+      document.querySelectorAll('#bgControls button').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('previewStage').className = 'stage ' + btn.getAttribute('data-bg');
+    });
+  </script>
+</body>
+</html>
